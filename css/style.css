@@ -1,0 +1,82 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{
+ margin:0;background:#070a14;color:#edf3ff;
+ font-family:Arial,sans-serif;min-height:100vh;
+}
+.app{max-width:760px;margin:auto;min-height:100vh;padding:16px}
+header{display:flex;align-items:center;gap:12px;padding:16px 4px 22px}
+.logo{
+ width:49px;height:49px;border-radius:15px;
+ display:grid;place-items:center;font-size:19px;font-weight:bold;
+ background:linear-gradient(135deg,#087cff,#873cff);
+ box-shadow:0 0 24px #176bff55
+}
+.logo span{color:#c9eaff}
+.brand{flex:1}
+h1{font-size:19px;margin:0;letter-spacing:1px}
+h1 span{color:#55b8ff}
+.brand p{font-size:10px;color:#899bb9;letter-spacing:1px;margin:5px 0 0}
+.status{font-size:10px;color:#55e5a1}
+nav{display:flex;gap:8px;margin-bottom:18px}
+button,.tab{border:1px solid #253653;background:#111a2b;color:#dce9ff;
+ border-radius:12px;padding:12px;cursor:pointer;font-size:13px}
+.tab{flex:1}
+.tab.active{background:#12366a;border-color:#328dff;color:white}
+.page{display:none}
+.page.active{display:block}
+.welcome{text-align:center;padding:26px 10px}
+.brain{font-size:38px;color:#69baff}
+h2{font-size:21px}
+p{color:#9bacc7;line-height:1.6}
+.messages{display:flex;flex-direction:column;gap:12px;padding:5px 0 18px}
+.msg{padding:13px 15px;border-radius:15px;line-height:1.6;
+ white-space:pre-wrap;overflow-wrap:anywhere;max-width:90%}
+.user{align-self:flex-end;background:#12366a}
+.bot{align-self:flex-start;background:#141e30;border:1px solid #263752}
+.composer{background:#101a2b;border:1px solid #304361;border-radius:17px;padding:10px}
+textarea{width:100%;resize:vertical;min-height:55px;background:transparent;
+ border:0;outline:0;color:white;font:15px Arial;padding:8px}
+.tools{display:flex;justify-content:space-between}
+.send{background:linear-gradient(135deg,#087cff,#873cff);font-size:20px}
+.hint{text-align:center;font-size:10px;color:#7183a1}
+.upload{margin:20px 0;padding:28px;border:1px dashed #438be9;
+ border-radius:17px;display:flex;flex-direction:column;align-items:center;gap:10px;
+ background:#101a2b;cursor:pointer}
+.upload span{font-size:36px;color:#68baff}
+.upload small{color:#899bb9}
+.preview{display:block;width:100%;max-height:280px;object-fit:contain;
+ border-radius:15px;margin:15px 0}
+.primary{width:100%;margin:12px 0;background:linear-gradient(110deg,#087cff,#793cff);
+ border:0;color:white;font-weight:bold;padding:15px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.result{background:#111a2b;border:1px solid #263752;border-radius:15px;
+ padding:15px;margin-top:15px;min-height:65px;white-space:pre-wrap}
+.result img{max-width:100%;border-radius:12px}
+footer{text-align:center;color:#64748b;font-size:10px;padding:25px}
+@media(max-width:400px){
+ .app{padding:11px}h1{font-size:16px}.tab{font-size:11px;padding:10px 5px}
+}
+
+.profile-card{
+ background:#101a2b;border:1px solid #304361;
+ border-radius:20px;padding:22px;text-align:center;
+}
+.avatar{
+ width:110px;height:110px;margin:10px auto 20px;
+ border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(135deg,#087cff,#873cff);
+ font-size:48px;overflow:hidden;
+ border:3px solid #55b8ff;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profile-upload{
+ display:block;width:100%;margin:12px 0;
+ cursor:pointer;
+}
+#profileName{
+ width:100%;padding:14px;margin:10px 0;
+ border:1px solid #304361;border-radius:12px;
+ background:#070a14;color:white;font-size:15px;
+}
+#saveProfile{width:100%}

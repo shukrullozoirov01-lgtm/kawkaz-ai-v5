@@ -1,0 +1,10 @@
+{
+  "name": "KAWKAZ AI V5 Ultimate",
+  "short_name": "KAWKAZ AI",
+  "description": "Your Personal AI Assistant by KAWKAZ LAB",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070a14",
+  "theme_color": "#080b18",
+  "orientation": "portrait"
+}
