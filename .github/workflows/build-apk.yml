@@ -22,6 +22,13 @@ jobs:
         with:
           node-version: 22
 
+      - name: Prepare website files
+        run: |
+          mkdir -p www
+          cp index.html manifest.json sw.js www/
+          cp -r css js www/
+          if [ -d images ]; then cp -r images www/; fi
+
       - name: Install Capacitor
         run: |
           npm init -y
@@ -29,7 +36,7 @@ jobs:
 
       - name: Configure app
         run: |
-          echo '{"appId":"org.kawkaz.ai","appName":"KAWKAZ AI V5","webDir":".","android":{"allowMixedContent":true}}' > capacitor.config.json
+          echo '{"appId":"org.kawkaz.ai","appName":"KAWKAZ AI V5","webDir":"www","android":{"allowMixedContent":true}}' > capacitor.config.json
           npx cap add android
           npx cap sync android
 
