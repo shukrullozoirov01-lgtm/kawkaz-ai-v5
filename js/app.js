@@ -323,3 +323,86 @@ $('saveProfile').addEventListener('click', () => {
       'Хотира пур аст. Сурати хурдтар интихоб кун.';
   }
 });
+
+// KAWKAZ OWNER AUTHENTICATION
+const OWNER_API = 'https://kawkaz-vision.shukrullozoirov01.workers.dev';
+const ownerCodeInput = $('ownerCode');
+const ownerLoginButton = $('ownerLogin');
+const ownerLogoutButton = $('ownerLogout');
+const ownerStatus = $('ownerStatus');
+const ownerMessage = $('ownerMessage');
+
+function ownerUI(message, status) {
+  ownerStatus.textContent = 'Статус: ' + status;
+  ownerMessage.textContent = message;
+}
+
+async function checkOwnerSession() {
+  const token = sessionStorage.getItem('kawkaz_owner_token');
+
+  if (!token) {
+    ownerUI('Барои тасдиқ рамз ворид кунед.', 'Меҳмон');
+    return;
+  }
+
+  try {
+    const response = await fetch(OWNER_API + '/owner/status', {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+
+    const data = await response.json();
+
+    if (response.ok && data.verified) {
+      ownerUI('Соҳиби лоиҳа тасдиқ шуд.', data.owner || 'Owner');
+    } else {
+      sessionStorage.removeItem('kawkaz_owner_token');
+      ownerUI('Сессия дигар эътибор надорад.', 'Меҳмон');
+    }
+  } catch (error) {
+    ownerUI('Пайвастшавӣ ба сервер нашуд.', 'Хатои шабака');
+  }
+}
+
+ownerLoginButton.addEventListener('click', async () => {
+  const code = ownerCodeInput.value.trim();
+
+  if (!code) {
+    ownerUI('Аввал OWNER_CODE-ро ворид кунед.', 'Меҳмон');
+    return;
+  }
+
+  ownerLoginButton.disabled = true;
+  ownerUI('Рамз санҷида мешавад...', 'Интизор');
+
+  try {
+    const response = await fetch(OWNER_API + '/owner/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.verified || !data.token) {
+      ownerUI('Рамз нодуруст аст ё сервер хато дод.', 'Меҳмон');
+      return;
+    }
+
+    sessionStorage.setItem('kawkaz_owner_token', data.token);
+    ownerCodeInput.value = '';
+    await checkOwnerSession();
+
+  } catch (error) {
+    ownerUI('Ба сервер пайваст нашуд. Интернетро санҷед.', 'Хато');
+  } finally {
+    ownerLoginButton.disabled = false;
+  }
+});
+
+ownerLogoutButton.addEventListener('click', () => {
+  sessionStorage.removeItem('kawkaz_owner_token');
+  ownerCodeInput.value = '';
+  ownerUI('Шумо аз ҳисоби Owner баромадед.', 'Меҳмон');
+});
+
+checkOwnerSession();
